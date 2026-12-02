@@ -16,7 +16,6 @@ public class Insert1Ticket implements IInsert
     public void run(@NonNull DSLContext dslContext)
     {
         var ticket = new TicketFakeBuilder().build();
-        var id = ticket.id();
         dslContext.insertInto(Ticket.TICKET)
             .set(Ticket.TICKET.ID, ticket.id())
             .set(Ticket.TICKET.PUBLIC_ID, ticket.publicId())

@@ -11,6 +11,7 @@ import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.v
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -20,6 +21,11 @@ public class ConfigService
 {
     StoryPointConfigRepository storyPointConfigRepository;
     ObjectMapper objectMapper;
+
+    public List<StoryPointConfig> list()
+    {
+        return storyPointConfigRepository.findAll();
+    }
 
     public StoryPointConfig create(@NonNull ConfigCreateRequest request, @NonNull UUID createdBy)
     {

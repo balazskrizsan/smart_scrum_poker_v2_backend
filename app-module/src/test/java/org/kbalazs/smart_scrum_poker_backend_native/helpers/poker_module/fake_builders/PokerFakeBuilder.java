@@ -5,6 +5,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
+import org.kbalazs.smart_scrum_poker_backend_native.helpers.account_module.fake_builders.IdsUserFakeBuilder;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.Poker;
 
 import java.time.LocalDateTime;
@@ -38,7 +39,7 @@ public class PokerFakeBuilder
     String name3 = defaultSprintName3;
     Long storyPointConfigId = StoryPointConfigFakeBuilder.defaultId1;
     LocalDateTime createdAt = LocalDateTime.of(2020, 11, 22, 11, 22, 33);
-    UUID createdBy = UUID.fromString("0f48291f-c079-4b10-a6d3-11b029c8d03a");
+    UUID createdBy = IdsUserFakeBuilder.defaultId1;
     UUID createdBy2 = defaultPublicId2;
     UUID createdBy3 = defaultPublicId3;
 

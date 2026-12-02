@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.NonNull;
 import lombok.SneakyThrows;
 import org.junit.jupiter.api.Test;
-import org.kbalazs.smart_scrum_poker_backend_native.db_presets.Insert1SessionsFor1User;
+import org.kbalazs.smart_scrum_poker_backend_native.db_presets.Insert1Session;
 import org.kbalazs.smart_scrum_poker_backend_native.db_presets.Insert1User;
 import org.kbalazs.smart_scrum_poker_backend_native.helpers.AbstractE2eSocketTest;
 import org.kbalazs.smart_scrum_poker_backend_native.helpers.account_module.fake_builders.IdsUserFakeBuilder;
@@ -31,7 +31,7 @@ public class ConfigCreateListenerSocketTest extends AbstractE2eSocketTest
     @Test
     @SqlPreset(presets = {
         Insert1User.class,
-        Insert1SessionsFor1User.class,
+        Insert1Session.class,
     })
     @SneakyThrows
     public void createConfig_returnsConfigResponse()

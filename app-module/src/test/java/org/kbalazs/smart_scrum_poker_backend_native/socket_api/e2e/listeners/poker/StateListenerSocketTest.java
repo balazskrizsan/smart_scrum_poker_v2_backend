@@ -74,19 +74,7 @@ public class StateListenerSocketTest extends AbstractE2eSocketTest
             Map.of(),
             expectedIdsUser,
             expectedUserProfile,
-            new StoryPointConfigFakeBuilder()
-                .name("Default Config")
-                .pointsMapping("""
-                    [
-                        {"totalRange": [0, 4], "points": 1},
-                        {"totalRange": [5, 6], "points": 2},
-                        {"totalRange": [7, 8], "points": 3},
-                        {"totalRange": [9, 10], "points": 5},
-                        {"totalRange": [11, 15], "points": 8},
-                        {"totalRange": [16, 100], "points": 13}
-                    ]
-                    """)
-                .build()
+            new StoryPointConfigFakeBuilder().buildDefaultConfig()
         );
 
         ObjectMapper objectMapper = new ObjectMapper();

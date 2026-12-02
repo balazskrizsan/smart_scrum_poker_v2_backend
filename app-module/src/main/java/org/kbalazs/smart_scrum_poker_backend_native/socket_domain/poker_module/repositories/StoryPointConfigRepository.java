@@ -8,6 +8,7 @@ import org.kbalazs.smart_scrum_poker_backend_native.domain_common.repositories.A
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.StoryPointConfig;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 
 @Repository
@@ -19,6 +20,14 @@ public class StoryPointConfigRepository extends AbstractRepository
         newRecord.store();
 
         return newRecord.into(StoryPointConfig.class);
+    }
+
+    public List<StoryPointConfig> findAll()
+    {
+        return getDSLContext()
+            .selectFrom(Tables.STORY_POINT_CONFIG)
+            .orderBy(Tables.STORY_POINT_CONFIG.ID)
+            .fetchInto(StoryPointConfig.class);
     }
 
     public Optional<StoryPointConfig> findById(@NonNull Long id)

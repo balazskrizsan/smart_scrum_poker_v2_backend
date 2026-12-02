@@ -15,7 +15,7 @@ import java.util.UUID;
 @FieldDefaults(level = lombok.AccessLevel.PRIVATE)
 public class IdsUserSessionFakeBuilder
 {
-    public static final UUID defaultId1 = UUID.fromString("0f48291f-c079-4b10-a6d3-11b029c8d03a");
+    public static final UUID defaultId1 = IdsUserFakeBuilder.defaultId1;
     public static final UUID defaultSessionId1 = UUID.fromString("fb626462-e30e-edab-c536-b64b87b058be");
 
     UUID idsUserId = defaultId1;
