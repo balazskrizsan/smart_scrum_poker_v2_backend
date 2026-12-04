@@ -22,28 +22,23 @@ import static lombok.AccessLevel.PRIVATE;
 @FieldDefaults(makeFinal = true, level = PRIVATE)
 public class IdsUserService
 {
+    public static final UUID SERVICE_USER_ID = UUID.fromString("10000000-0000-0000-0000-000000000001");
+
     IdsUserRepository idsUserRepository;
     IdsUserApiRepository idsUserApiRepository;
 
-    public @NonNull IdsUser createIfNotExists(@NonNull IdsUser idsUser)
+    public void createIfNotExists(@NonNull IdsUser idsUser)
         throws AccountException
     {
         IdsUser newUser = idsUserRepository.createIfNotExist(idsUser);
 
-        log.info("New IdsUser created: {}", newUser); // TODO: test, monitor
-
-        return newUser;
+        log.info("New IdsUser created: {}", newUser); // TODO: monitor
     }
 
     public IdsUser getById(@NonNull UUID idSecure)
         throws AccountException
     {
         return idsUserRepository.getById(idSecure);
-    }
-
-    public List<IdsUser> findByIdSecureList(@NonNull List<UUID> idSecureList)
-    {
-        return idsUserRepository.findByIdSecureList(idSecureList);
     }
 
     public @NonNull List<IdsUser> searchUsersWithActiveSession(@NonNull List<UUID> idSecures)

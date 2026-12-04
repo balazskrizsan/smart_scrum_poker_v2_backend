@@ -4,10 +4,12 @@ import io.github.springwolf.core.asyncapi.annotations.AsyncListener;
 import io.github.springwolf.core.asyncapi.annotations.AsyncOperation;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AccessLevel;
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.kbalazs.smart_scrum_poker_backend_native.api.builders.ResponseEntityBuilder;
 import org.kbalazs.smart_scrum_poker_backend_native.api.exceptions.ApiException;
+import org.kbalazs.smart_scrum_poker_backend_native.common.factories.SecurityContextFactory;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.enums.SocketDestination;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.SocketResponseFactory;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigListResponse;
@@ -24,6 +26,7 @@ import java.util.Map;
 public class ConfigListListener
 {
     ConfigService configService;
+    SecurityContextFactory securityContextFactory;
 
     @AsyncListener(operation = @AsyncOperation(
         channelName = "/poker/config/list",
@@ -31,13 +34,13 @@ public class ConfigListListener
     ))
     @MessageMapping("/poker/config/list")
     @SendToUser("/queue/reply")
-    public ResponseEntity_ResponseData_ConfigListResponse listConfigs()
+    public @NonNull ResponseEntity_ResponseData_ConfigListResponse listConfigs()
         throws ApiException
     {
         return SocketResponseFactory.fromResponseEntity(
             new ResponseEntityBuilder<ConfigListResponse>()
                 .socketDestination(SocketDestination.POKER_CONFIG_LIST)
-                .data(new ConfigListResponse(configService.list()))
+                .data(new ConfigListResponse(configService.list(securityContextFactory.getCurrentUserId())))
                 .build(),
             ResponseData_ConfigListResponse::new,
             ResponseEntity_ResponseData_ConfigListResponse::new

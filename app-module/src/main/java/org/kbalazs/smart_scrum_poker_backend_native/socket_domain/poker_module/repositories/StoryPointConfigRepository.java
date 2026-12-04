@@ -1,7 +1,6 @@
 package org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.repositories;
 
 import lombok.NonNull;
-import org.jooq.impl.DSL;
 import org.kbalazs.smart_scrum_poker_backend_native.db.Tables;
 import org.kbalazs.smart_scrum_poker_backend_native.db.tables.records.StoryPointConfigRecord;
 import org.kbalazs.smart_scrum_poker_backend_native.domain_common.repositories.AbstractRepository;
@@ -10,6 +9,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Repository
 public class StoryPointConfigRepository extends AbstractRepository
@@ -22,10 +22,11 @@ public class StoryPointConfigRepository extends AbstractRepository
         return newRecord.into(StoryPointConfig.class);
     }
 
-    public List<StoryPointConfig> findAll()
+    public @NonNull List<StoryPointConfig> findAllByCreatedByIn(@NonNull List<UUID> createdByIds)
     {
         return getDSLContext()
             .selectFrom(Tables.STORY_POINT_CONFIG)
+            .where(Tables.STORY_POINT_CONFIG.CREATED_BY.in(createdByIds))
             .orderBy(Tables.STORY_POINT_CONFIG.ID)
             .fetchInto(StoryPointConfig.class);
     }

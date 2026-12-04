@@ -70,14 +70,6 @@ public class IdsUserRepository extends AbstractRepository
         return idsUser;
     }
 
-    public List<IdsUser> findByIdSecureList(@NonNull List<UUID> idSecureList)
-    {
-        return getDSLContext()
-            .selectFrom(IDS_USER)
-            .where(IDS_USER.ID.in(idSecureList))
-            .fetchInto(IdsUser.class);
-    }
-
     public List<IdsUser> searchUsersWithActiveSession(@NonNull List<UUID> idSecures)
     {
         return getDSLContext()

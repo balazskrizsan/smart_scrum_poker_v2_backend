@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.experimental.Accessors;
 import lombok.experimental.FieldDefaults;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.account_module.entities.IdsUser;
+import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.account_module.services.IdsUserService;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -45,6 +46,11 @@ public class IdsUserFakeBuilder
     public IdsUser build4()
     {
         return new IdsUser(id4, createdAt);
+    }
+
+    public IdsUser buildServiceUser()
+    {
+        return new IdsUser(IdsUserService.SERVICE_USER_ID, createdAt);
     }
 
     public List<IdsUser> buildAsList()
