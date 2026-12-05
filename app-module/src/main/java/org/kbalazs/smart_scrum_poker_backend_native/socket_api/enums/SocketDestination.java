@@ -18,6 +18,7 @@ public enum SocketDestination
     SEND_POKER_VOTE_NEW_JOINER("/app/poker/vote.new_joiner"),
     SEND_ACCOUNT_INSECURE_USER_CREATE("/app/account/insecure.user.create"),
     POKER_CONFIG_CREATE("/app/poker/config/create"),
+    POKER_CONFIG_DELETE("/app/poker/config/delete"),
     POKER_CONFIG_LIST("/app/poker/config/list"),
     TEST_ECHO("/app/test/echo");
 

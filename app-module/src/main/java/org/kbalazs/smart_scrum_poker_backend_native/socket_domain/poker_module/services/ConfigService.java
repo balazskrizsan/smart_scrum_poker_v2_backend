@@ -7,12 +7,14 @@ import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.account_module.services.IdsUserService;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.StoryPointConfig;
+import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.exceptions.PokerException;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.repositories.StoryPointConfigRepository;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigCreateRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -26,6 +28,23 @@ public class ConfigService
     public @NonNull List<StoryPointConfig> list(@NonNull UUID idsUserId)
     {
         return storyPointConfigRepository.findAllByCreatedByIn(List.of(IdsUserService.SERVICE_USER_ID, idsUserId));
+    }
+
+    public void delete(long configId, @NonNull UUID idsUserId)
+        throws PokerException
+    {
+        Optional<StoryPointConfig> config = storyPointConfigRepository.findById(configId);
+        if (config.isEmpty())
+        {
+            throw new PokerException("Story point config not found: id#" + configId);
+        }
+
+        if (!config.get().createdBy().equals(idsUserId))
+        {
+            throw new PokerException("Story point config can only be deleted by its owner: id#" + configId);
+        }
+
+        storyPointConfigRepository.deleteById(configId);
     }
 
     public StoryPointConfig create(@NonNull ConfigCreateRequest request, @NonNull UUID createdBy)
