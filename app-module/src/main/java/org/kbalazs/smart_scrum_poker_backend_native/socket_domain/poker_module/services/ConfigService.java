@@ -30,7 +30,7 @@ public class ConfigService
         return storyPointConfigRepository.findAllByCreatedByIn(List.of(IdsUserService.SERVICE_USER_ID, idsUserId));
     }
 
-    public void delete(long configId, @NonNull UUID idsUserId)
+    public @NonNull StoryPointConfig getOwnedById(long configId, @NonNull UUID idsUserId)
         throws PokerException
     {
         Optional<StoryPointConfig> config = storyPointConfigRepository.findById(configId);
@@ -41,8 +41,16 @@ public class ConfigService
 
         if (!config.get().createdBy().equals(idsUserId))
         {
-            throw new PokerException("Story point config can only be deleted by its owner: id#" + configId);
+            throw new PokerException("Story point config can only be accessed by its owner: id#" + configId);
         }
+
+        return config.get();
+    }
+
+    public void delete(long configId, @NonNull UUID idsUserId)
+        throws PokerException
+    {
+        getOwnedById(configId, idsUserId);
 
         storyPointConfigRepository.deleteById(configId);
     }
