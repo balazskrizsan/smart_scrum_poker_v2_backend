@@ -31,6 +31,11 @@ public class ConfigService
         return storyPointConfigRepository.findAllByCreatedByIn(List.of(IdsUserService.SERVICE_USER_ID, idsUserId));
     }
 
+    public @NonNull List<StoryPointConfig> listOwn(@NonNull UUID idsUserId)
+    {
+        return storyPointConfigRepository.findAllByCreatedByIn(List.of(idsUserId));
+    }
+
     public @NonNull StoryPointConfig getOwnedById(long configId, @NonNull UUID idsUserId)
         throws PokerException
     {

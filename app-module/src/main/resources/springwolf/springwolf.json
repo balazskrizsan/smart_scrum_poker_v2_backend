@@ -54,6 +54,38 @@
         }
       }
     },
+    "_poker_config_delete": {
+      "address": "/poker/config/delete",
+      "messages": {
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest"
+        }
+      }
+    },
+    "_poker_config_get": {
+      "address": "/poker/config/get",
+      "messages": {
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest"
+        }
+      }
+    },
+    "_poker_config_list": {
+      "address": "/poker/config/list",
+      "messages": {
+        "PayloadNotUsed": {
+          "$ref": "#/components/messages/PayloadNotUsed"
+        }
+      }
+    },
+    "_poker_config_update": {
+      "address": "/poker/config/update",
+      "messages": {
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest"
+        }
+      }
+    },
     "_poker_my.pokers": {
       "address": "/poker/my.pokers",
       "messages": {
@@ -159,6 +191,18 @@
       "messages": {
         "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigCreateListener$ResponseEntity_ResponseData_ConfigCreateResponse": {
           "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigCreateListener$ResponseEntity_ResponseData_ConfigCreateResponse"
+        },
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse"
+        },
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse"
+        },
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse"
+        },
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse"
         },
         "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.MyPokersListener$ResponseEntity_ResponseData_MyPokersResponse": {
           "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.MyPokersListener$ResponseEntity_ResponseData_MyPokersResponse"
@@ -287,6 +331,14 @@
           { }
         ]
       },
+      "PayloadNotUsed": {
+        "type": "object",
+        "properties": { },
+        "description": "No payload specified",
+        "examples": [
+          { }
+        ]
+      },
       "SpringStompDefaultHeaders": {
         "type": "object",
         "properties": { },
@@ -365,6 +417,386 @@
           }
         },
         "description": "Combined ResponseEntity and ResponseData wrapper for config creation",
+        "examples": [
+          {
+            "body": {
+              "data": {
+                "config": {
+                  "createdAt": "2015-07-20T15:49:04-07:00",
+                  "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "dimensionsConfig": "string",
+                  "id": 0,
+                  "name": "string",
+                  "pointsMapping": "string",
+                  "sizesConfig": "string"
+                }
+              },
+              "errorCode": 0,
+              "requestId": "string",
+              "socketResponseDestination": "string",
+              "success": true
+            },
+            "headers": {
+              "key": "string"
+            },
+            "statusCode": "string",
+            "statusCodeValue": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseData_ConfigDeleteResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigDeleteResponse"
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, 0 if successful",
+            "format": "int32"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request identifier"
+          },
+          "socketResponseDestination": {
+            "type": "string",
+            "description": "Socket response destination"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Indicates if the operation was successful"
+          }
+        },
+        "description": "Response data wrapper for config deletion",
+        "examples": [
+          {
+            "data": {
+              "deletedConfigId": 0
+            },
+            "errorCode": 0,
+            "requestId": "string",
+            "socketResponseDestination": "string",
+            "success": true
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse": {
+        "title": "ResponseEntity_ResponseData_ConfigDeleteResponse",
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseData_ConfigDeleteResponse"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Response headers",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Response headers"
+            }
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "HTTP status code phrase"
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "description": "HTTP status code value",
+            "format": "int32"
+          }
+        },
+        "description": "Combined ResponseEntity and ResponseData wrapper for config deletion",
+        "examples": [
+          {
+            "body": {
+              "data": {
+                "deletedConfigId": 0
+              },
+              "errorCode": 0,
+              "requestId": "string",
+              "socketResponseDestination": "string",
+              "success": true
+            },
+            "headers": {
+              "key": "string"
+            },
+            "statusCode": "string",
+            "statusCodeValue": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseData_ConfigGetResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigGetResponse"
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, 0 if successful",
+            "format": "int32"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request identifier"
+          },
+          "socketResponseDestination": {
+            "type": "string",
+            "description": "Socket response destination"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Indicates if the operation was successful"
+          }
+        },
+        "description": "Response data wrapper for config get",
+        "examples": [
+          {
+            "data": {
+              "config": {
+                "createdAt": "2015-07-20T15:49:04-07:00",
+                "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "dimensionsConfig": "string",
+                "id": 0,
+                "name": "string",
+                "pointsMapping": "string",
+                "sizesConfig": "string"
+              }
+            },
+            "errorCode": 0,
+            "requestId": "string",
+            "socketResponseDestination": "string",
+            "success": true
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse": {
+        "title": "ResponseEntity_ResponseData_ConfigGetResponse",
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseData_ConfigGetResponse"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Response headers",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Response headers"
+            }
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "HTTP status code phrase"
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "description": "HTTP status code value",
+            "format": "int32"
+          }
+        },
+        "description": "Combined ResponseEntity and ResponseData wrapper for config get",
+        "examples": [
+          {
+            "body": {
+              "data": {
+                "config": {
+                  "createdAt": "2015-07-20T15:49:04-07:00",
+                  "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "dimensionsConfig": "string",
+                  "id": 0,
+                  "name": "string",
+                  "pointsMapping": "string",
+                  "sizesConfig": "string"
+                }
+              },
+              "errorCode": 0,
+              "requestId": "string",
+              "socketResponseDestination": "string",
+              "success": true
+            },
+            "headers": {
+              "key": "string"
+            },
+            "statusCode": "string",
+            "statusCodeValue": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseData_ConfigListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigListResponse"
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, 0 if successful",
+            "format": "int32"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request identifier"
+          },
+          "socketResponseDestination": {
+            "type": "string",
+            "description": "Socket response destination"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Indicates if the operation was successful"
+          }
+        },
+        "description": "Response data wrapper for config list",
+        "examples": [
+          {
+            "data": {
+              "configs": [
+                {
+                  "createdAt": "2015-07-20T15:49:04-07:00",
+                  "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "dimensionsConfig": "string",
+                  "id": 0,
+                  "name": "string",
+                  "pointsMapping": "string",
+                  "sizesConfig": "string"
+                }
+              ]
+            },
+            "errorCode": 0,
+            "requestId": "string",
+            "socketResponseDestination": "string",
+            "success": true
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse": {
+        "title": "ResponseEntity_ResponseData_ConfigListResponse",
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseData_ConfigListResponse"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Response headers",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Response headers"
+            }
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "HTTP status code phrase"
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "description": "HTTP status code value",
+            "format": "int32"
+          }
+        },
+        "description": "Combined ResponseEntity and ResponseData wrapper for config list",
+        "examples": [
+          {
+            "body": {
+              "data": {
+                "configs": [
+                  {
+                    "createdAt": "2015-07-20T15:49:04-07:00",
+                    "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                    "dimensionsConfig": "string",
+                    "id": 0,
+                    "name": "string",
+                    "pointsMapping": "string",
+                    "sizesConfig": "string"
+                  }
+                ]
+              },
+              "errorCode": 0,
+              "requestId": "string",
+              "socketResponseDestination": "string",
+              "success": true
+            },
+            "headers": {
+              "key": "string"
+            },
+            "statusCode": "string",
+            "statusCodeValue": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseData_ConfigUpdateResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigUpdateResponse"
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, 0 if successful",
+            "format": "int32"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request identifier"
+          },
+          "socketResponseDestination": {
+            "type": "string",
+            "description": "Socket response destination"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Indicates if the operation was successful"
+          }
+        },
+        "description": "Response data wrapper for config update",
+        "examples": [
+          {
+            "data": {
+              "config": {
+                "createdAt": "2015-07-20T15:49:04-07:00",
+                "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "dimensionsConfig": "string",
+                "id": 0,
+                "name": "string",
+                "pointsMapping": "string",
+                "sizesConfig": "string"
+              }
+            },
+            "errorCode": 0,
+            "requestId": "string",
+            "socketResponseDestination": "string",
+            "success": true
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse": {
+        "title": "ResponseEntity_ResponseData_ConfigUpdateResponse",
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseData_ConfigUpdateResponse"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Response headers",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Response headers"
+            }
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "HTTP status code phrase"
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "description": "HTTP status code value",
+            "format": "int32"
+          }
+        },
+        "description": "Combined ResponseEntity and ResponseData wrapper for config update",
         "examples": [
           {
             "body": {
@@ -1101,6 +1533,94 @@
           }
         ]
       },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigDeleteResponse": {
+        "type": "object",
+        "properties": {
+          "deletedConfigId": {
+            "type": "integer",
+            "description": "ID of the deleted config",
+            "format": "int64"
+          }
+        },
+        "description": "Response when a story point configuration is deleted",
+        "examples": [
+          {
+            "deletedConfigId": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigGetResponse": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.StoryPointConfig"
+          }
+        },
+        "description": "Response containing a single story point configuration",
+        "examples": [
+          {
+            "config": {
+              "createdAt": "2015-07-20T15:49:04-07:00",
+              "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+              "dimensionsConfig": "string",
+              "id": 0,
+              "name": "string",
+              "pointsMapping": "string",
+              "sizesConfig": "string"
+            }
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigListResponse": {
+        "type": "object",
+        "properties": {
+          "configs": {
+            "type": "array",
+            "description": "List of story point configurations",
+            "items": {
+              "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.StoryPointConfig"
+            }
+          }
+        },
+        "description": "Response containing all story point configurations",
+        "examples": [
+          {
+            "configs": [
+              {
+                "createdAt": "2015-07-20T15:49:04-07:00",
+                "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                "dimensionsConfig": "string",
+                "id": 0,
+                "name": "string",
+                "pointsMapping": "string",
+                "sizesConfig": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigUpdateResponse": {
+        "type": "object",
+        "properties": {
+          "config": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.StoryPointConfig"
+          }
+        },
+        "description": "Response when a story point configuration is updated",
+        "examples": [
+          {
+            "config": {
+              "createdAt": "2015-07-20T15:49:04-07:00",
+              "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+              "dimensionsConfig": "string",
+              "id": 0,
+              "name": "string",
+              "pointsMapping": "string",
+              "sizesConfig": "string"
+            }
+          }
+        ]
+      },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.MyPokersResponse": {
         "type": "object",
         "properties": {
@@ -1279,7 +1799,6 @@
             "type": "string"
           }
         },
-        "description": "Test response data",
         "examples": [
           {
             "message": "string"
@@ -1599,9 +2118,115 @@
             "value": 0
           }
         ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest": {
+        "title": "ConfigDeleteRequest",
+        "type": "object",
+        "properties": {
+          "configId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "examples": [
+          {
+            "configId": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest": {
+        "title": "ConfigGetRequest",
+        "type": "object",
+        "properties": {
+          "configId": {
+            "type": "integer",
+            "format": "int64"
+          }
+        },
+        "examples": [
+          {
+            "configId": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest": {
+        "title": "ConfigUpdateRequest",
+        "type": "object",
+        "properties": {
+          "configId": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "dimensionsConfig": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigCreateRequest$DimensionConfig"
+            }
+          },
+          "name": {
+            "type": "string"
+          },
+          "pointsMapping": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigCreateRequest$PointsMapping"
+            }
+          },
+          "sizesConfig": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigCreateRequest$SizeConfig"
+            }
+          }
+        },
+        "examples": [
+          {
+            "configId": 0,
+            "dimensionsConfig": [
+              {
+                "name": "string",
+                "sizeValues": [
+                  {
+                    "name": "string",
+                    "value": 0
+                  }
+                ]
+              }
+            ],
+            "name": "string",
+            "pointsMapping": [
+              {
+                "points": 0,
+                "totalRange": [
+                  0
+                ]
+              }
+            ],
+            "sizesConfig": [
+              {
+                "name": "string"
+              }
+            ]
+          }
+        ]
       }
     },
     "messages": {
+      "PayloadNotUsed": {
+        "headers": {
+          "$ref": "#/components/schemas/HeadersNotDocumented"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/PayloadNotUsed"
+          }
+        },
+        "name": "PayloadNotUsed",
+        "title": "PayloadNotUsed",
+        "description": "No payload specified",
+        "bindings": { }
+      },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigCreateListener$ResponseEntity_ResponseData_ConfigCreateResponse": {
         "headers": {
           "$ref": "#/components/schemas/SpringStompDefaultHeaders"
@@ -1614,6 +2239,70 @@
         },
         "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigCreateListener$ResponseEntity_ResponseData_ConfigCreateResponse",
         "title": "ResponseEntity_ResponseData_ConfigCreateResponse",
+        "bindings": {
+          "stomp": { }
+        }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse": {
+        "headers": {
+          "$ref": "#/components/schemas/SpringStompDefaultHeaders"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse",
+        "title": "ResponseEntity_ResponseData_ConfigDeleteResponse",
+        "bindings": {
+          "stomp": { }
+        }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse": {
+        "headers": {
+          "$ref": "#/components/schemas/SpringStompDefaultHeaders"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse",
+        "title": "ResponseEntity_ResponseData_ConfigGetResponse",
+        "bindings": {
+          "stomp": { }
+        }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse": {
+        "headers": {
+          "$ref": "#/components/schemas/SpringStompDefaultHeaders"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse",
+        "title": "ResponseEntity_ResponseData_ConfigListResponse",
+        "bindings": {
+          "stomp": { }
+        }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse": {
+        "headers": {
+          "$ref": "#/components/schemas/SpringStompDefaultHeaders"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse",
+        "title": "ResponseEntity_ResponseData_ConfigUpdateResponse",
         "bindings": {
           "stomp": { }
         }
@@ -1828,6 +2517,48 @@
         "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigCreateRequest",
         "title": "ConfigCreateRequest",
         "bindings": { }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest": {
+        "headers": {
+          "$ref": "#/components/schemas/HeadersNotDocumented"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest",
+        "title": "ConfigDeleteRequest",
+        "bindings": { }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest": {
+        "headers": {
+          "$ref": "#/components/schemas/HeadersNotDocumented"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest",
+        "title": "ConfigGetRequest",
+        "bindings": { }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest": {
+        "headers": {
+          "$ref": "#/components/schemas/HeadersNotDocumented"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest",
+        "title": "ConfigUpdateRequest",
+        "bindings": { }
       }
     }
   },
@@ -1938,6 +2669,102 @@
         "messages": [
           {
             "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigCreateListener$ResponseEntity_ResponseData_ConfigCreateResponse"
+          }
+        ]
+      }
+    },
+    "_poker_config_delete_receive_deleteConfig": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_config_delete"
+      },
+      "title": "_poker_config_delete_receive",
+      "description": "Delete a story point configuration owned by the current user",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_config_delete/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigDeleteRequest"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/_queue_reply"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigDeleteListener$ResponseEntity_ResponseData_ConfigDeleteResponse"
+          }
+        ]
+      }
+    },
+    "_poker_config_get_receive_getConfig": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_config_get"
+      },
+      "title": "_poker_config_get_receive",
+      "description": "Get a single story point configuration owned by the current user",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_config_get/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigGetRequest"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/_queue_reply"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigGetListener$ResponseEntity_ResponseData_ConfigGetResponse"
+          }
+        ]
+      }
+    },
+    "_poker_config_list_receive_listConfigs": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_config_list"
+      },
+      "title": "_poker_config_list_receive",
+      "description": "List all story point configurations",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_config_list/messages/PayloadNotUsed"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/_queue_reply"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse"
+          }
+        ]
+      }
+    },
+    "_poker_config_update_receive_updateConfig": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_config_update"
+      },
+      "title": "_poker_config_update_receive",
+      "description": "Update a story point configuration owned by the current user",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_config_update/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/_queue_reply"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse"
           }
         ]
       }
