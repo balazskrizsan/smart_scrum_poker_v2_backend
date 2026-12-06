@@ -39,6 +39,12 @@ public class StoryPointConfigRepository extends AbstractRepository
             .fetchOptionalInto(StoryPointConfig.class);
     }
 
+    public void update(@NonNull StoryPointConfig storyPointConfig)
+    {
+        StoryPointConfigRecord record = getDSLContext().newRecord(Tables.STORY_POINT_CONFIG, storyPointConfig);
+        record.update();
+    }
+
     public void deleteById(@NonNull Long id)
     {
         getDSLContext()

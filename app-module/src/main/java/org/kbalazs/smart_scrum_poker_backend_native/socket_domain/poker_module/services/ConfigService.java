@@ -10,6 +10,7 @@ import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.e
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.exceptions.PokerException;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.repositories.StoryPointConfigRepository;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigCreateRequest;
+import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -53,6 +54,33 @@ public class ConfigService
         getOwnedById(configId, idsUserId);
 
         storyPointConfigRepository.deleteById(configId);
+    }
+
+    public @NonNull StoryPointConfig update(@NonNull ConfigUpdateRequest request, @NonNull UUID idsUserId)
+        throws PokerException
+    {
+        StoryPointConfig existing = getOwnedById(request.configId(), idsUserId);
+
+        try
+        {
+            StoryPointConfig updated = new StoryPointConfig(
+                existing.id(),
+                request.name(),
+                objectMapper.writeValueAsString(request.sizesConfig()),
+                objectMapper.writeValueAsString(request.dimensionsConfig()),
+                objectMapper.writeValueAsString(request.pointsMapping()),
+                existing.createdAt(),
+                existing.createdBy()
+            );
+
+            storyPointConfigRepository.update(updated);
+
+            return updated;
+        }
+        catch (Exception e)
+        {
+            throw new RuntimeException("Failed to update story point config: " + e.getMessage(), e);
+        }
     }
 
     public StoryPointConfig create(@NonNull ConfigCreateRequest request, @NonNull UUID createdBy)

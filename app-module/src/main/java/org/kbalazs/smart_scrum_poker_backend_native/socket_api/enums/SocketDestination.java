@@ -21,6 +21,7 @@ public enum SocketDestination
     POKER_CONFIG_DELETE("/app/poker/config/delete"),
     POKER_CONFIG_GET("/app/poker/config/get"),
     POKER_CONFIG_LIST("/app/poker/config/list"),
+    POKER_CONFIG_UPDATE("/app/poker/config/update"),
     TEST_ECHO("/app/test/echo");
 
     private final String destination;
