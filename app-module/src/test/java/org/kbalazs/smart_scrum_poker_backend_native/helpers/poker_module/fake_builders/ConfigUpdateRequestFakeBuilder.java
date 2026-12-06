@@ -51,4 +51,26 @@ public class ConfigUpdateRequestFakeBuilder
     {
         return new ConfigUpdateRequest(configId, name, sizesConfig, dimensionsConfig, pointsMapping);
     }
+
+    public ConfigUpdateRequest buildForServiceConfig()
+    {
+        return new ConfigUpdateRequest(
+            StoryPointConfigFakeBuilder.defaultId4,
+            name,
+            sizesConfig,
+            dimensionsConfig,
+            pointsMapping
+        );
+    }
+
+    public ConfigUpdateRequest buildForUser2Config()
+    {
+        return new ConfigUpdateRequest(
+            StoryPointConfigFakeBuilder.defaultId5,
+            name,
+            sizesConfig,
+            dimensionsConfig,
+            pointsMapping
+        );
+    }
 }
