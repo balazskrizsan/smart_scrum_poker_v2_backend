@@ -23,6 +23,7 @@ public enum SocketDestination
     POKER_CONFIG_LIST("/app/poker/config/list"),
     POKER_CONFIG_UPDATE("/app/poker/config/update"),
     POKER_CONFIG_LIST_OWN("/app/poker/config/list.own"),
+    POKER_JIRA_TICKET_NAMES("/app/poker/jira.ticket.names"),
     TEST_ECHO("/app/test/echo");
 
     private final String destination;
