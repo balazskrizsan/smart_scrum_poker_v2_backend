@@ -79,4 +79,19 @@ public class ApplicationProperties
 
     @Value("${ids.api.base-url}")
     private String idsApiBaseUrl;
+
+    @Value("${board-services.api.base-url}")
+    private String boardServicesApiBaseUrl;
+
+    @Value("${board-services.oidc.token-uri}")
+    private String boardServicesOidcTokenUri;
+
+    @Value("${board-services.oidc.client-id}")
+    private String boardServicesOidcClientId;
+
+    @Value("${board-services.oidc.client-secret}")
+    private String boardServicesOidcClientSecret;
+
+    @Value("${board-services.oidc.scope}")
+    private String boardServicesOidcScope;
 }

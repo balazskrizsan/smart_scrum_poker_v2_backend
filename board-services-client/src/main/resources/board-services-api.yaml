@@ -1,0 +1,70 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI definition
+  version: v0
+servers:
+  - url: https://localhost.balazskrizsan.com:4080
+    description: Generated server url
+tags:
+  - name: Jira
+    description: Jira ticket data access - this service is the only one allowed to touch
+      Jira data
+paths:
+  /api/v1/jira/ticket-names:
+    post:
+      tags:
+        - Jira
+      summary: Resolve ticket names of a Jira sprint/backlog section
+      description: Currently only logs the incoming Jira identifiers. Later it calls
+        the enhanced Jira Software endpoints and returns the ticket names (max 20).
+      operationId: jiraTicketNames
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JiraTicketNamesRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ResponseDataListString"
+      security:
+        - oauth2:
+            - board.jira
+components:
+  schemas:
+    JiraTicketNamesRequest:
+      type: object
+      properties:
+        cloudId:
+          type: string
+        boardId:
+          type: string
+        sprintId:
+          type:
+            - string
+            - "null"
+    ResponseDataListString:
+      type: object
+      properties:
+        data:
+          type:
+            - array
+            - "null"
+          items:
+            type: string
+        success:
+          type: boolean
+        errorCode:
+          type: integer
+          format: int32
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://localhost.balazskrizsan.com:4040/connect/token
+          scopes: {}

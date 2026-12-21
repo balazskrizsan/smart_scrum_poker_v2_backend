@@ -12,6 +12,7 @@
     <modules>
         <module>db-module</module>
         <module>app-module</module>
+        <module>board-services-client</module>
     </modules>
 
     <properties>

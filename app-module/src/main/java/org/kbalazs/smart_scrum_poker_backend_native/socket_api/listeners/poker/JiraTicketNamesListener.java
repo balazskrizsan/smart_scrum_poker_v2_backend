@@ -10,6 +10,7 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.kbalazs.smart_scrum_poker_backend_native.api.builders.ResponseEntityBuilder;
 import org.kbalazs.smart_scrum_poker_backend_native.api.exceptions.ApiException;
+import org.kbalazs.smart_scrum_poker_backend_native.common.services.BoardServicesJiraService;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.enums.SocketDestination;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.SocketResponseFactory;
@@ -28,17 +29,11 @@ import java.util.Map;
 @FieldDefaults(makeFinal = true, level = AccessLevel.PRIVATE)
 public class JiraTicketNamesListener
 {
-    // Static mock until the dedicated Jira service integration is implemented.
-    private static final List<String> MOCK_TICKET_NAMES = List.of(
-        "Login page redesign",
-        "Payment integration timeout fix",
-        "API rate limiting for public endpoints",
-        "User profile caching layer"
-    );
+    BoardServicesJiraService boardServicesJiraService;
 
     @AsyncListener(operation = @AsyncOperation(
         channelName = "/poker/jira.ticket.names",
-        description = "Resolve the ticket names of a Jira sprint/backlog section (static mock, no Jira API call yet)"
+        description = "Resolve the ticket names of a Jira sprint/backlog section via board_services"
     ))
     @MessageMapping("/poker/jira.ticket.names")
     @SendToUser("/queue/reply")
@@ -55,13 +50,25 @@ public class JiraTicketNamesListener
             null == request.sprintId() ? "backlog" : "sprint"
         );
 
-        // @todo: forward cloudId/boardId/sprintId to the dedicated Jira service
-        // (/rest/software/1.0/sprint/{sprintId}/issue or /rest/software/1.0/board/{boardId}/backlog)
-        // and return the real ticket names, max 20.
+        List<String> ticketNames;
+        try
+        {
+            ticketNames = boardServicesJiraService.jiraTicketNames(
+                request.cloudId(),
+                request.boardId(),
+                request.sprintId()
+            );
+        }
+        catch (Exception e)
+        {
+            log.error("board_services call failed, returning empty ticket list: {}", e.getMessage(), e);
+            ticketNames = List.of();
+        }
+
         return SocketResponseFactory.fromResponseEntity(
             new ResponseEntityBuilder<JiraTicketNamesResponse>()
                 .socketDestination(SocketDestination.POKER_JIRA_TICKET_NAMES)
-                .data(new JiraTicketNamesResponse(MOCK_TICKET_NAMES))
+                .data(new JiraTicketNamesResponse(ticketNames))
                 .build(),
             ResponseData_JiraTicketNamesResponse::new,
             ResponseEntity_ResponseData_JiraTicketNamesResponse::new
