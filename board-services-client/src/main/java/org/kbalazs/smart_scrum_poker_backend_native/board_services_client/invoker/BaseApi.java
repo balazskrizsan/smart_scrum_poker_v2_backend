@@ -18,7 +18,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:09:52.381807300+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:05:43.584980900+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
 public abstract class BaseApi {
 
     protected ApiClient apiClient;

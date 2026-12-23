@@ -10,19 +10,43 @@ tags:
     description: Jira ticket data access - this service is the only one allowed to touch
       Jira data
 paths:
-  /api/v1/jira/ticket-names:
+  /api/v1/jira/sprint/ticket-names:
     post:
       tags:
         - Jira
-      summary: Resolve ticket names of a Jira sprint/backlog section
-      description: Currently only logs the incoming Jira identifiers. Later it calls
-        the enhanced Jira Software endpoints and returns the ticket names (max 20).
-      operationId: jiraTicketNames
+      summary: Resolve ticket names of a Jira sprint
+      description: "Calls the enhanced Jira Software sprint endpoint (GET /rest/software/1.0/sprint/{sprintId}/issue)\
+        \ and returns the ticket names (max 20)."
+      operationId: jiraSprintTicketNames
       requestBody:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/JiraTicketNamesRequest"
+              $ref: "#/components/schemas/JiraSprintTicketNamesRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ResponseDataListString"
+      security:
+        - oauth2:
+            - board.jira
+  /api/v1/jira/backlog/ticket-names:
+    post:
+      tags:
+        - Jira
+      summary: Resolve ticket names of a Jira board backlog
+      description: "Calls the enhanced Jira Software backlog endpoint (GET /rest/software/1.0/board/{boardId}/backlog)\
+        \ and returns the ticket names (max 20)."
+      operationId: jiraBacklogTicketNames
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JiraBacklogTicketNamesRequest"
         required: true
       responses:
         "200":
@@ -36,7 +60,7 @@ paths:
             - board.jira
 components:
   schemas:
-    JiraTicketNamesRequest:
+    JiraSprintTicketNamesRequest:
       type: object
       properties:
         cloudId:
@@ -44,9 +68,7 @@ components:
         boardId:
           type: string
         sprintId:
-          type:
-            - string
-            - "null"
+          type: string
     ResponseDataListString:
       type: object
       properties:
@@ -61,6 +83,13 @@ components:
         errorCode:
           type: integer
           format: int32
+    JiraBacklogTicketNamesRequest:
+      type: object
+      properties:
+        cloudId:
+          type: string
+        boardId:
+          type: string
   securitySchemes:
     oauth2:
       type: oauth2

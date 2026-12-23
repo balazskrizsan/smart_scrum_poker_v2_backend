@@ -5,7 +5,8 @@ import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.api.JiraApi;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.invoker.ApiClient;
-import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraTicketNamesRequest;
+import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraBacklogTicketNamesRequest;
+import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraSprintTicketNamesRequest;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.ResponseDataListString;
 import org.kbalazs.smart_scrum_poker_backend_native.config.ApplicationProperties;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -44,12 +45,26 @@ public class BoardServicesJiraService
         apiClient.setBasePath(applicationProperties.getBoardServicesApiBaseUrl());
         apiClient.setAccessToken(fetchClientCredentialsToken());
 
-        JiraTicketNamesRequest request = new JiraTicketNamesRequest();
-        request.setCloudId(cloudId);
-        request.setBoardId(boardId);
-        request.setSprintId(sprintId);
+        // Parameter split happens here: sprint mode (sprintId present) and backlog mode
+        // are two separate endpoints on board_services.
+        ResponseDataListString response;
+        if (null == sprintId)
+        {
+            JiraBacklogTicketNamesRequest request = new JiraBacklogTicketNamesRequest();
+            request.setCloudId(cloudId);
+            request.setBoardId(boardId);
 
-        ResponseDataListString response = new JiraApi(apiClient).jiraTicketNames(request);
+            response = new JiraApi(apiClient).jiraBacklogTicketNames(request);
+        }
+        else
+        {
+            JiraSprintTicketNamesRequest request = new JiraSprintTicketNamesRequest();
+            request.setCloudId(cloudId);
+            request.setBoardId(boardId);
+            request.setSprintId(sprintId);
+
+            response = new JiraApi(apiClient).jiraSprintTicketNames(request);
+        }
 
         List<String> ticketNames = response.getData();
 

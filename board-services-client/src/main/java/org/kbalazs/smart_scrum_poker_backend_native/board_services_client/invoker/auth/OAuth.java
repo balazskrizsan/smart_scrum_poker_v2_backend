@@ -21,7 +21,7 @@ import org.springframework.util.MultiValueMap;
 /**
  * Provides support for RFC 6750 - Bearer Token usage for OAUTH 2.0 Authorization.
  */
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:09:52.381807300+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:05:43.584980900+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
 public class OAuth implements Authentication {
     private Supplier<String> tokenSupplier;
 

@@ -20,23 +20,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import org.openapitools.jackson.nullable.JsonNullable;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.openapitools.jackson.nullable.JsonNullable;
-import java.util.NoSuchElementException;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
- * JiraTicketNamesRequest
+ * JiraSprintTicketNamesRequest
  */
 @JsonPropertyOrder({
-  JiraTicketNamesRequest.JSON_PROPERTY_CLOUD_ID,
-  JiraTicketNamesRequest.JSON_PROPERTY_BOARD_ID,
-  JiraTicketNamesRequest.JSON_PROPERTY_SPRINT_ID
+  JiraSprintTicketNamesRequest.JSON_PROPERTY_CLOUD_ID,
+  JiraSprintTicketNamesRequest.JSON_PROPERTY_BOARD_ID,
+  JiraSprintTicketNamesRequest.JSON_PROPERTY_SPRINT_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-21T23:09:52.381807300+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
-public class JiraTicketNamesRequest {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:05:43.584980900+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
+public class JiraSprintTicketNamesRequest {
   public static final String JSON_PROPERTY_CLOUD_ID = "cloudId";
   @javax.annotation.Nullable
   private String cloudId;
@@ -47,12 +43,12 @@ public class JiraTicketNamesRequest {
 
   public static final String JSON_PROPERTY_SPRINT_ID = "sprintId";
   @javax.annotation.Nullable
-  private JsonNullable<String> sprintId = JsonNullable.<String>undefined();
+  private String sprintId;
 
-  public JiraTicketNamesRequest() {
+  public JiraSprintTicketNamesRequest() {
   }
 
-  public JiraTicketNamesRequest cloudId(@javax.annotation.Nullable String cloudId) {
+  public JiraSprintTicketNamesRequest cloudId(@javax.annotation.Nullable String cloudId) {
     
     this.cloudId = cloudId;
     return this;
@@ -77,7 +73,7 @@ public class JiraTicketNamesRequest {
     this.cloudId = cloudId;
   }
 
-  public JiraTicketNamesRequest boardId(@javax.annotation.Nullable String boardId) {
+  public JiraSprintTicketNamesRequest boardId(@javax.annotation.Nullable String boardId) {
     
     this.boardId = boardId;
     return this;
@@ -102,9 +98,9 @@ public class JiraTicketNamesRequest {
     this.boardId = boardId;
   }
 
-  public JiraTicketNamesRequest sprintId(@javax.annotation.Nullable String sprintId) {
-    this.sprintId = JsonNullable.<String>of(sprintId);
+  public JiraSprintTicketNamesRequest sprintId(@javax.annotation.Nullable String sprintId) {
     
+    this.sprintId = sprintId;
     return this;
   }
 
@@ -113,26 +109,18 @@ public class JiraTicketNamesRequest {
    * @return sprintId
    */
   @javax.annotation.Nullable
-  @JsonIgnore
-
-  public String getSprintId() {
-        return sprintId.orElse(null);
-  }
-
   @JsonProperty(value = JSON_PROPERTY_SPRINT_ID, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public JsonNullable<String> getSprintId_JsonNullable() {
+  public String getSprintId() {
     return sprintId;
   }
-  
-  @JsonProperty(JSON_PROPERTY_SPRINT_ID)
-  public void setSprintId_JsonNullable(JsonNullable<String> sprintId) {
-    this.sprintId = sprintId;
-  }
 
+
+  @JsonProperty(value = JSON_PROPERTY_SPRINT_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setSprintId(@javax.annotation.Nullable String sprintId) {
-    this.sprintId = JsonNullable.<String>of(sprintId);
+    this.sprintId = sprintId;
   }
 
 
@@ -144,32 +132,21 @@ public class JiraTicketNamesRequest {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    JiraTicketNamesRequest jiraTicketNamesRequest = (JiraTicketNamesRequest) o;
-    return Objects.equals(this.cloudId, jiraTicketNamesRequest.cloudId) &&
-        Objects.equals(this.boardId, jiraTicketNamesRequest.boardId) &&
-        equalsNullable(this.sprintId, jiraTicketNamesRequest.sprintId);
-  }
-
-  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
-    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+    JiraSprintTicketNamesRequest jiraSprintTicketNamesRequest = (JiraSprintTicketNamesRequest) o;
+    return Objects.equals(this.cloudId, jiraSprintTicketNamesRequest.cloudId) &&
+        Objects.equals(this.boardId, jiraSprintTicketNamesRequest.boardId) &&
+        Objects.equals(this.sprintId, jiraSprintTicketNamesRequest.sprintId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cloudId, boardId, hashCodeNullable(sprintId));
-  }
-
-  private static <T> int hashCodeNullable(JsonNullable<T> a) {
-    if (a == null) {
-      return 1;
-    }
-    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
+    return Objects.hash(cloudId, boardId, sprintId);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class JiraTicketNamesRequest {\n");
+    sb.append("class JiraSprintTicketNamesRequest {\n");
     sb.append("    cloudId: ").append(toIndentedString(cloudId)).append("\n");
     sb.append("    boardId: ").append(toIndentedString(boardId)).append("\n");
     sb.append("    sprintId: ").append(toIndentedString(sprintId)).append("\n");
