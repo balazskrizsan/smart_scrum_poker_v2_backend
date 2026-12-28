@@ -97,8 +97,8 @@ jobs:
             echo "Certificate is valid"
           fi
 
-      - name: Install db-module
-        run: mvn -B clean install -pl db-module -am -Djooq.codegen.skip=true -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
+      - name: Install db-module and board-services-client
+        run: mvn -B clean install -pl db-module,board-services-client -am -Djooq.codegen.skip=true -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
 
       - name: Run app-module tests
         run: mvn -B test -pl app-module -Djooq.codegen.skip=true -Dorg.slf4j.simpleLogger.log.org.apache.maven.cli.transfer.Slf4jMavenTransferListener=warn
