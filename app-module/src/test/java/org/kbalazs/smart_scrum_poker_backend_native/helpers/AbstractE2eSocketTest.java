@@ -5,6 +5,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.extern.log4j.Log4j2;
 import org.junit.jupiter.api.AfterEach;
 import org.kbalazs.smart_scrum_poker_backend_native.common.factories.SecurityContextFactory;
+import org.kbalazs.smart_scrum_poker_backend_native.common.services.BoardServicesJiraService;
 import org.kbalazs.smart_scrum_poker_backend_native.helpers.account_module.fake_builders.IdsUserFakeBuilder;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_domain.account_module.services.IdsUserService;
 import org.mockito.Mockito;
@@ -42,6 +43,12 @@ abstract public class AbstractE2eSocketTest extends AbstractIntegrationTest
 
     @MockBean
     protected IdsUserService idsUserService;
+
+    // board_services boundary: mocked in every socket test so all listener tests share one
+    // application context - a context fork would try to bind a second webserver on the same
+    // DEFINED_PORT and fail. The real integration is covered by the board_services e2e tests.
+    @MockBean
+    protected BoardServicesJiraService boardServicesJiraService;
 
     private StompSession stompSession = null;
 

@@ -89,6 +89,20 @@ public class TicketRecord extends UpdatableRecordImpl<TicketRecord> {
         return (Boolean) get(4);
     }
 
+    /**
+     * Setter for <code>public.ticket.external_uuid</code>.
+     */
+    public void setExternalUuid(UUID value) {
+        set(5, value);
+    }
+
+    /**
+     * Getter for <code>public.ticket.external_uuid</code>.
+     */
+    public UUID getExternalUuid() {
+        return (UUID) get(5);
+    }
+
     // -------------------------------------------------------------------------
     // Primary key information
     // -------------------------------------------------------------------------
@@ -112,7 +126,7 @@ public class TicketRecord extends UpdatableRecordImpl<TicketRecord> {
     /**
      * Create a detached, initialised TicketRecord
      */
-    public TicketRecord(Long id, UUID publicId, Long pokerId, String name, Boolean active) {
+    public TicketRecord(Long id, UUID publicId, Long pokerId, String name, Boolean active, UUID externalUuid) {
         super(Ticket.TICKET);
 
         setId(id);
@@ -120,6 +134,7 @@ public class TicketRecord extends UpdatableRecordImpl<TicketRecord> {
         setPokerId(pokerId);
         setName(name);
         setActive(active);
+        setExternalUuid(externalUuid);
         resetChangedOnNotNull();
     }
 }

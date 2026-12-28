@@ -30,7 +30,7 @@ paths:
           content:
             '*/*':
               schema:
-                $ref: "#/components/schemas/ResponseDataListString"
+                $ref: "#/components/schemas/ResponseDataListJiraTicketReference"
       security:
         - oauth2:
             - board.jira
@@ -54,7 +54,31 @@ paths:
           content:
             '*/*':
               schema:
-                $ref: "#/components/schemas/ResponseDataListString"
+                $ref: "#/components/schemas/ResponseDataListJiraTicketReference"
+      security:
+        - oauth2:
+            - board.jira
+  /api/v1/jira/ticket-scores:
+    post:
+      tags:
+        - Jira
+      summary: Write back a finished poker score to the Jira ticket
+      description: "Resolves the opaque ticket uuid to the internal Jira issue and writes\
+        \ the final story point score back to Jira. The caller never sees or sends Jira keys."
+      operationId: jiraTicketScoreWriteBack
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JiraTicketScoreWriteBackRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ResponseDataBoolean"
       security:
         - oauth2:
             - board.jira
@@ -69,7 +93,15 @@ components:
           type: string
         sprintId:
           type: string
-    ResponseDataListString:
+    JiraTicketReference:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        name:
+          type: string
+    ResponseDataListJiraTicketReference:
       type: object
       properties:
         data:
@@ -77,7 +109,28 @@ components:
             - array
             - "null"
           items:
-            type: string
+            $ref: "#/components/schemas/JiraTicketReference"
+        success:
+          type: boolean
+        errorCode:
+          type: integer
+          format: int32
+    JiraTicketScoreWriteBackRequest:
+      type: object
+      properties:
+        uuid:
+          type: string
+          format: uuid
+        score:
+          type: number
+          format: double
+    ResponseDataBoolean:
+      type: object
+      properties:
+        data:
+          type:
+            - boolean
+            - "null"
         success:
           type: boolean
         errorCode:

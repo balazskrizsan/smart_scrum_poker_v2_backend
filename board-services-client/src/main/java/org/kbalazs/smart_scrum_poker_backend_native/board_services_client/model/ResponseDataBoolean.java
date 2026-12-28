@@ -20,9 +20,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -31,18 +28,18 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 
 /**
- * ResponseDataListString
+ * ResponseDataBoolean
  */
 @JsonPropertyOrder({
-  ResponseDataListString.JSON_PROPERTY_DATA,
-  ResponseDataListString.JSON_PROPERTY_SUCCESS,
-  ResponseDataListString.JSON_PROPERTY_ERROR_CODE
+  ResponseDataBoolean.JSON_PROPERTY_DATA,
+  ResponseDataBoolean.JSON_PROPERTY_SUCCESS,
+  ResponseDataBoolean.JSON_PROPERTY_ERROR_CODE
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:05:43.584980900+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
-public class ResponseDataListString {
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:09:42.542961600+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
+public class ResponseDataBoolean {
   public static final String JSON_PROPERTY_DATA = "data";
   @javax.annotation.Nullable
-  private JsonNullable<List<String>> data = JsonNullable.<List<String>>undefined();
+  private JsonNullable<Boolean> data = JsonNullable.<Boolean>undefined();
 
   public static final String JSON_PROPERTY_SUCCESS = "success";
   @javax.annotation.Nullable
@@ -52,24 +49,12 @@ public class ResponseDataListString {
   @javax.annotation.Nullable
   private Integer errorCode;
 
-  public ResponseDataListString() {
+  public ResponseDataBoolean() {
   }
 
-  public ResponseDataListString data(@javax.annotation.Nullable List<String> data) {
-    this.data = JsonNullable.<List<String>>of(data);
+  public ResponseDataBoolean data(@javax.annotation.Nullable Boolean data) {
+    this.data = JsonNullable.<Boolean>of(data);
     
-    return this;
-  }
-
-  public ResponseDataListString addDataItem(String dataItem) {
-    if (this.data == null || !this.data.isPresent()) {
-      this.data = JsonNullable.<List<String>>of(new ArrayList<>());
-    }
-    try {
-      this.data.get().add(dataItem);
-    } catch (java.util.NoSuchElementException e) {
-      // this can never happen, as we make sure above that the value is present
-    }
     return this;
   }
 
@@ -80,27 +65,27 @@ public class ResponseDataListString {
   @javax.annotation.Nullable
   @JsonIgnore
 
-  public List<String> getData() {
+  public Boolean getData() {
         return data.orElse(null);
   }
 
   @JsonProperty(value = JSON_PROPERTY_DATA, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
-  public JsonNullable<List<String>> getData_JsonNullable() {
+  public JsonNullable<Boolean> getData_JsonNullable() {
     return data;
   }
   
   @JsonProperty(JSON_PROPERTY_DATA)
-  public void setData_JsonNullable(JsonNullable<List<String>> data) {
+  public void setData_JsonNullable(JsonNullable<Boolean> data) {
     this.data = data;
   }
 
-  public void setData(@javax.annotation.Nullable List<String> data) {
-    this.data = JsonNullable.<List<String>>of(data);
+  public void setData(@javax.annotation.Nullable Boolean data) {
+    this.data = JsonNullable.<Boolean>of(data);
   }
 
-  public ResponseDataListString success(@javax.annotation.Nullable Boolean success) {
+  public ResponseDataBoolean success(@javax.annotation.Nullable Boolean success) {
     
     this.success = success;
     return this;
@@ -125,7 +110,7 @@ public class ResponseDataListString {
     this.success = success;
   }
 
-  public ResponseDataListString errorCode(@javax.annotation.Nullable Integer errorCode) {
+  public ResponseDataBoolean errorCode(@javax.annotation.Nullable Integer errorCode) {
     
     this.errorCode = errorCode;
     return this;
@@ -159,10 +144,10 @@ public class ResponseDataListString {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    ResponseDataListString responseDataListString = (ResponseDataListString) o;
-    return equalsNullable(this.data, responseDataListString.data) &&
-        Objects.equals(this.success, responseDataListString.success) &&
-        Objects.equals(this.errorCode, responseDataListString.errorCode);
+    ResponseDataBoolean responseDataBoolean = (ResponseDataBoolean) o;
+    return equalsNullable(this.data, responseDataBoolean.data) &&
+        Objects.equals(this.success, responseDataBoolean.success) &&
+        Objects.equals(this.errorCode, responseDataBoolean.errorCode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -184,7 +169,7 @@ public class ResponseDataListString {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class ResponseDataListString {\n");
+    sb.append("class ResponseDataBoolean {\n");
     sb.append("    data: ").append(toIndentedString(data)).append("\n");
     sb.append("    success: ").append(toIndentedString(success)).append("\n");
     sb.append("    errorCode: ").append(toIndentedString(errorCode)).append("\n");

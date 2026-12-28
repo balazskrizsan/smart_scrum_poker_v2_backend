@@ -72,7 +72,7 @@ import java.time.OffsetDateTime;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.invoker.auth.Authentication;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.invoker.auth.OAuth;
 
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:05:43.584980900+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:09:42.542961600+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
 public class ApiClient extends JavaTimeFormatter {
     public enum CollectionFormat {
         CSV(","), TSV("\t"), SSV(" "), PIPES("|"), MULTI(null);

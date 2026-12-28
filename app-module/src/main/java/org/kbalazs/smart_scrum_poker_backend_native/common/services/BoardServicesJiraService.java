@@ -1,5 +1,6 @@
 package org.kbalazs.smart_scrum_poker_backend_native.common.services;
 
+import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import lombok.extern.slf4j.Slf4j;
@@ -7,8 +8,12 @@ import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.api.Ji
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.invoker.ApiClient;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraBacklogTicketNamesRequest;
 import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraSprintTicketNamesRequest;
-import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.ResponseDataListString;
+import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraTicketReference;
+import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.JiraTicketScoreWriteBackRequest;
+import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.ResponseDataBoolean;
+import org.kbalazs.smart_scrum_poker_backend_native.board_services_client.model.ResponseDataListJiraTicketReference;
 import org.kbalazs.smart_scrum_poker_backend_native.config.ApplicationProperties;
+import org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.TicketInput;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -21,6 +26,7 @@ import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import static lombok.AccessLevel.PRIVATE;
 
@@ -39,15 +45,13 @@ public class BoardServicesJiraService
     RestTemplate boardServicesApiRestTemplate;
     ApplicationProperties applicationProperties;
 
-    public List<String> jiraTicketNames(String cloudId, String boardId, String sprintId)
+    public List<TicketInput> jiraTicketReferences(String cloudId, String boardId, String sprintId)
     {
-        ApiClient apiClient = new ApiClient(boardServicesApiRestTemplate);
-        apiClient.setBasePath(applicationProperties.getBoardServicesApiBaseUrl());
-        apiClient.setAccessToken(fetchClientCredentialsToken());
+        ApiClient apiClient = authenticatedApiClient();
 
         // Parameter split happens here: sprint mode (sprintId present) and backlog mode
         // are two separate endpoints on board_services.
-        ResponseDataListString response;
+        ResponseDataListJiraTicketReference response;
         if (null == sprintId)
         {
             JiraBacklogTicketNamesRequest request = new JiraBacklogTicketNamesRequest();
@@ -66,17 +70,54 @@ public class BoardServicesJiraService
             response = new JiraApi(apiClient).jiraSprintTicketNames(request);
         }
 
-        List<String> ticketNames = response.getData();
+        List<JiraTicketReference> ticketReferences = response.getData();
 
         log.info(
-            "Jira ticket names resolved by board_services: cloudId={}, boardId={}, sprintId={}, count={}",
+            "Jira ticket references resolved by board_services: cloudId={}, boardId={}, sprintId={}, count={}",
             cloudId,
             boardId,
             sprintId,
-            null == ticketNames ? 0 : ticketNames.size()
+            null == ticketReferences ? 0 : ticketReferences.size()
         );
 
-        return ticketNames;
+        return null == ticketReferences
+            ? List.of()
+            : ticketReferences.stream()
+                .map(reference -> new TicketInput(reference.getUuid(), reference.getName()))
+                .toList();
+    }
+
+    /**
+     * Forwards the final poker score of a finished ticket to board_services, which resolves the
+     * opaque uuid to the internal Jira issue and writes the score back. This backend never sees
+     * a Jira issue key or credential.
+     */
+    public boolean writeBackTicketScore(@NonNull UUID ticketUuid, double score)
+    {
+        JiraTicketScoreWriteBackRequest request = new JiraTicketScoreWriteBackRequest();
+        request.setUuid(ticketUuid);
+        request.setScore(score);
+
+        ResponseDataBoolean response = new JiraApi(authenticatedApiClient()).jiraTicketScoreWriteBack(request);
+        boolean succeeded = Boolean.TRUE.equals(response.getData());
+
+        log.info(
+            "Ticket score write-back via board_services: ticketUuid={}, score={}, succeeded={}",
+            ticketUuid,
+            score,
+            succeeded
+        );
+
+        return succeeded;
+    }
+
+    private ApiClient authenticatedApiClient()
+    {
+        ApiClient apiClient = new ApiClient(boardServicesApiRestTemplate);
+        apiClient.setBasePath(applicationProperties.getBoardServicesApiBaseUrl());
+        apiClient.setAccessToken(fetchClientCredentialsToken());
+
+        return apiClient;
     }
 
     // @todo: cache the token until expiry instead of fetching it per call

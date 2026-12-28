@@ -13,6 +13,7 @@ import org.kbalazs.smart_scrum_poker_backend_native.api.exceptions.ApiException;
 import org.kbalazs.smart_scrum_poker_backend_native.common.services.BoardServicesJiraService;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.enums.SocketDestination;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest;
+import org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.TicketInput;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.SocketResponseFactory;
 import org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.JiraTicketNamesResponse;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -50,10 +51,10 @@ public class JiraTicketNamesListener
             null == request.sprintId() ? "backlog" : "sprint"
         );
 
-        List<String> ticketNames;
+        List<TicketInput> ticketReferences;
         try
         {
-            ticketNames = boardServicesJiraService.jiraTicketNames(
+            ticketReferences = boardServicesJiraService.jiraTicketReferences(
                 request.cloudId(),
                 request.boardId(),
                 request.sprintId()
@@ -62,13 +63,13 @@ public class JiraTicketNamesListener
         catch (Exception e)
         {
             log.error("board_services call failed, returning empty ticket list: {}", e.getMessage(), e);
-            ticketNames = List.of();
+            ticketReferences = List.of();
         }
 
         return SocketResponseFactory.fromResponseEntity(
             new ResponseEntityBuilder<JiraTicketNamesResponse>()
                 .socketDestination(SocketDestination.POKER_JIRA_TICKET_NAMES)
-                .data(new JiraTicketNamesResponse(ticketNames))
+                .data(new JiraTicketNamesResponse(ticketReferences))
                 .build(),
             ResponseData_JiraTicketNamesResponse::new,
             ResponseEntity_ResponseData_JiraTicketNamesResponse::new

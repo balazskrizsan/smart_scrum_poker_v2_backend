@@ -78,11 +78,27 @@
         }
       }
     },
+    "_poker_config_list.own": {
+      "address": "/poker/config/list.own",
+      "messages": {
+        "PayloadNotUsed": {
+          "$ref": "#/components/messages/PayloadNotUsed"
+        }
+      }
+    },
     "_poker_config_update": {
       "address": "/poker/config/update",
       "messages": {
         "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest": {
           "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.value_objects.ConfigUpdateRequest"
+        }
+      }
+    },
+    "_poker_jira.ticket.names": {
+      "address": "/poker/jira.ticket.names",
+      "messages": {
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest"
         }
       }
     },
@@ -151,6 +167,14 @@
         "stomp": { }
       }
     },
+    "_poker_ticket.score.save_{pokerPublicId}_{ticketId}": {
+      "address": "/poker/ticket.score.save/{pokerPublicId}/{ticketId}",
+      "messages": {
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.EmptyPayload": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.EmptyPayload"
+        }
+      }
+    },
     "_poker_vote.start_{pokerPublicId}_{ticketId}": {
       "address": "/poker/vote.start/{pokerPublicId}/{ticketId}",
       "messages": {
@@ -201,8 +225,14 @@
         "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse": {
           "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListListener$ResponseEntity_ResponseData_ConfigListResponse"
         },
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse"
+        },
         "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse": {
           "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse"
+        },
+        "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse": {
+          "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse"
         },
         "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.MyPokersListener$ResponseEntity_ResponseData_MyPokersResponse": {
           "$ref": "#/components/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.MyPokersListener$ResponseEntity_ResponseData_MyPokersResponse"
@@ -726,6 +756,108 @@
           }
         ]
       },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseData_ConfigListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.ConfigListResponse"
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, 0 if successful",
+            "format": "int32"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request identifier"
+          },
+          "socketResponseDestination": {
+            "type": "string",
+            "description": "Socket response destination"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Indicates if the operation was successful"
+          }
+        },
+        "description": "Response data wrapper for own config list",
+        "examples": [
+          {
+            "data": {
+              "configs": [
+                {
+                  "createdAt": "2015-07-20T15:49:04-07:00",
+                  "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                  "dimensionsConfig": "string",
+                  "id": 0,
+                  "name": "string",
+                  "pointsMapping": "string",
+                  "sizesConfig": "string"
+                }
+              ]
+            },
+            "errorCode": 0,
+            "requestId": "string",
+            "socketResponseDestination": "string",
+            "success": true
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse": {
+        "title": "ResponseEntity_ResponseData_ConfigListResponse",
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseData_ConfigListResponse"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Response headers",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Response headers"
+            }
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "HTTP status code phrase"
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "description": "HTTP status code value",
+            "format": "int32"
+          }
+        },
+        "description": "Combined ResponseEntity and ResponseData wrapper for own config list",
+        "examples": [
+          {
+            "body": {
+              "data": {
+                "configs": [
+                  {
+                    "createdAt": "2015-07-20T15:49:04-07:00",
+                    "createdBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+                    "dimensionsConfig": "string",
+                    "id": 0,
+                    "name": "string",
+                    "pointsMapping": "string",
+                    "sizesConfig": "string"
+                  }
+                ]
+              },
+              "errorCode": 0,
+              "requestId": "string",
+              "socketResponseDestination": "string",
+              "success": true
+            },
+            "headers": {
+              "key": "string"
+            },
+            "statusCode": "string",
+            "statusCodeValue": 0
+          }
+        ]
+      },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseData_ConfigUpdateResponse": {
         "type": "object",
         "properties": {
@@ -810,6 +942,98 @@
                   "pointsMapping": "string",
                   "sizesConfig": "string"
                 }
+              },
+              "errorCode": 0,
+              "requestId": "string",
+              "socketResponseDestination": "string",
+              "success": true
+            },
+            "headers": {
+              "key": "string"
+            },
+            "statusCode": "string",
+            "statusCodeValue": 0
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseData_JiraTicketNamesResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.JiraTicketNamesResponse"
+          },
+          "errorCode": {
+            "type": "integer",
+            "description": "Error code, 0 if successful",
+            "format": "int32"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Request identifier"
+          },
+          "socketResponseDestination": {
+            "type": "string",
+            "description": "Socket response destination"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Indicates if the operation was successful"
+          }
+        },
+        "description": "Response data wrapper for Jira ticket names",
+        "examples": [
+          {
+            "data": {
+              "tickets": [
+                {
+                  "name": "string",
+                  "uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                }
+              ]
+            },
+            "errorCode": 0,
+            "requestId": "string",
+            "socketResponseDestination": "string",
+            "success": true
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse": {
+        "title": "ResponseEntity_ResponseData_JiraTicketNamesResponse",
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseData_JiraTicketNamesResponse"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Response headers",
+            "additionalProperties": {
+              "type": "string",
+              "description": "Response headers"
+            }
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "HTTP status code phrase"
+          },
+          "statusCodeValue": {
+            "type": "integer",
+            "description": "HTTP status code value",
+            "format": "int32"
+          }
+        },
+        "description": "Combined ResponseEntity and ResponseData wrapper for Jira ticket names",
+        "examples": [
+          {
+            "body": {
+              "data": {
+                "tickets": [
+                  {
+                    "name": "string",
+                    "uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+                  }
+                ]
               },
               "errorCode": 0,
               "requestId": "string",
@@ -1086,6 +1310,7 @@
               },
               "tickets": [
                 {
+                  "externalUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
                   "id": 0,
                   "isActive": true,
                   "name": "string",
@@ -1176,6 +1401,7 @@
                 },
                 "tickets": [
                   {
+                    "externalUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
                     "id": 0,
                     "isActive": true,
                     "name": "string",
@@ -1410,6 +1636,28 @@
           }
         ]
       },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest": {
+        "title": "JiraTicketNamesRequest",
+        "type": "object",
+        "properties": {
+          "boardId": {
+            "type": "string"
+          },
+          "cloudId": {
+            "type": "string"
+          },
+          "sprintId": {
+            "type": "string"
+          }
+        },
+        "examples": [
+          {
+            "boardId": "string",
+            "cloudId": "string",
+            "sprintId": "string"
+          }
+        ]
+      },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.MyPokersRequest": {
         "title": "MyPokersRequest",
         "type": "object",
@@ -1432,19 +1680,40 @@
           "sprintTitle": {
             "type": "string"
           },
-          "ticketNames": {
+          "tickets": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.TicketInput"
             }
           }
         },
         "examples": [
           {
             "sprintTitle": "string",
-            "ticketNames": [
-              "string"
+            "tickets": [
+              {
+                "name": "string",
+                "uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
             ]
+          }
+        ]
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.TicketInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "examples": [
+          {
+            "name": "string",
+            "uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
           }
         ]
       },
@@ -1621,6 +1890,29 @@
           }
         ]
       },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.JiraTicketNamesResponse": {
+        "type": "object",
+        "properties": {
+          "tickets": {
+            "type": "array",
+            "description": "Tickets resolved for the given Jira context: opaque uuid plus display name",
+            "items": {
+              "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.TicketInput"
+            }
+          }
+        },
+        "description": "Response with the ticket references resolved from a Jira sprint or backlog section",
+        "examples": [
+          {
+            "tickets": [
+              {
+                "name": "string",
+                "uuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+              }
+            ]
+          }
+        ]
+      },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.responses.poker.MyPokersResponse": {
         "type": "object",
         "properties": {
@@ -1750,6 +2042,7 @@
             },
             "tickets": [
               {
+                "externalUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
                 "id": 0,
                 "isActive": true,
                 "name": "string",
@@ -1948,6 +2241,11 @@
       "org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.entities.Ticket": {
         "type": "object",
         "properties": {
+          "externalUuid": {
+            "type": "string",
+            "description": "Opaque external ticket reference handed out by board_services (null for manually added tickets); never interpreted by the backend",
+            "format": "uuid"
+          },
           "id": {
             "type": "integer",
             "description": "Database ID",
@@ -1975,6 +2273,7 @@
         "description": "Ticket entity for poker games",
         "examples": [
           {
+            "externalUuid": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
             "id": 0,
             "isActive": true,
             "name": "string",
@@ -2291,6 +2590,22 @@
           "stomp": { }
         }
       },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse": {
+        "headers": {
+          "$ref": "#/components/schemas/SpringStompDefaultHeaders"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse",
+        "title": "ResponseEntity_ResponseData_ConfigListResponse",
+        "bindings": {
+          "stomp": { }
+        }
+      },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse": {
         "headers": {
           "$ref": "#/components/schemas/SpringStompDefaultHeaders"
@@ -2303,6 +2618,22 @@
         },
         "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse",
         "title": "ResponseEntity_ResponseData_ConfigUpdateResponse",
+        "bindings": {
+          "stomp": { }
+        }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse": {
+        "headers": {
+          "$ref": "#/components/schemas/SpringStompDefaultHeaders"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse",
+        "title": "ResponseEntity_ResponseData_JiraTicketNamesResponse",
         "bindings": {
           "stomp": { }
         }
@@ -2414,6 +2745,20 @@
         },
         "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.AddTicketRequest",
         "title": "AddTicketRequest",
+        "bindings": { }
+      },
+      "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest": {
+        "headers": {
+          "$ref": "#/components/schemas/HeadersNotDocumented"
+        },
+        "payload": {
+          "schemaFormat": "application/vnd.aai.asyncapi+json;version=3.0.0",
+          "schema": {
+            "$ref": "#/components/schemas/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest"
+          }
+        },
+        "name": "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest",
+        "title": "JiraTicketNamesRequest",
         "bindings": { }
       },
       "org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.MyPokersRequest": {
@@ -2721,6 +3066,30 @@
         ]
       }
     },
+    "_poker_config_list.own_receive_listOwnConfigs": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_config_list.own"
+      },
+      "title": "_poker_config_list.own_receive",
+      "description": "List only the story point configurations owned by the current user",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_config_list.own/messages/PayloadNotUsed"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/_queue_reply"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigListOwnListener$ResponseEntity_ResponseData_ConfigListResponse"
+          }
+        ]
+      }
+    },
     "_poker_config_list_receive_listConfigs": {
       "action": "receive",
       "channel": {
@@ -2765,6 +3134,30 @@
         "messages": [
           {
             "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.ConfigUpdateListener$ResponseEntity_ResponseData_ConfigUpdateResponse"
+          }
+        ]
+      }
+    },
+    "_poker_jira.ticket.names_receive_jiraTicketNames": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_jira.ticket.names"
+      },
+      "title": "_poker_jira.ticket.names_receive",
+      "description": "Resolve the ticket names of a Jira sprint/backlog section via board_services",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_jira.ticket.names/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.poker.JiraTicketNamesRequest"
+        }
+      ],
+      "reply": {
+        "channel": {
+          "$ref": "#/channels/_queue_reply"
+        },
+        "messages": [
+          {
+            "$ref": "#/channels/_queue_reply/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.listeners.poker.JiraTicketNamesListener$ResponseEntity_ResponseData_JiraTicketNamesResponse"
           }
         ]
       }
@@ -2894,6 +3287,20 @@
       "messages": [
         {
           "$ref": "#/channels/_poker_ticket.open_{pokerPublicId}_{ticketId}/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.EmptyPayload"
+        }
+      ]
+    },
+    "_poker_ticket.score.save_{pokerPublicId}_{ticketId}_receive_ticketScoreSaveListener": {
+      "action": "receive",
+      "channel": {
+        "$ref": "#/channels/_poker_ticket.score.save_{pokerPublicId}_{ticketId}"
+      },
+      "title": "_poker_ticket.score.save_{pokerPublicId}_{ticketId}_receive",
+      "description": "Write the final score of a closed ticket back to its external tracker and broadcast the result",
+      "bindings": { },
+      "messages": [
+        {
+          "$ref": "#/channels/_poker_ticket.score.save_{pokerPublicId}_{ticketId}/messages/org.kbalazs.smart_scrum_poker_backend_native.socket_api.requests.EmptyPayload"
         }
       ]
     },

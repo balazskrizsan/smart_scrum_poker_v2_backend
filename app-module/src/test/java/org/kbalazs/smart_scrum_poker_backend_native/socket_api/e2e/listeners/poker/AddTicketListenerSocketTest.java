@@ -45,7 +45,7 @@ public class AddTicketListenerSocketTest extends AbstractE2eSocketTest
         String expectedHttpStatus = HttpStatus.OK.getReasonPhrase();
         String expectedDestination = SEND__POKER__NEW_TICKET_CREATE.getValue();
         AddTicketResponse expectedData = new AddTicketResponse(
-            new Ticket(null, null, PokerFakeBuilder.defaultId1, testedRequest.ticketName(), false)
+            new Ticket(null, null, PokerFakeBuilder.defaultId1, testedRequest.ticketName(), false, null)
         );
 
         // Act

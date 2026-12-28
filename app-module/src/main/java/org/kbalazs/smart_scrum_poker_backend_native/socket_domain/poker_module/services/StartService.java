@@ -64,7 +64,16 @@ public class StartService
 
             ticketService.createAll(
                 tickets.stream()
-                    .map(t -> new Ticket(null, uuidService.getRandom(), newPoker.id(), t.name(), t.isActive()))
+                    .map(
+                        t -> new Ticket(
+                            null,
+                            uuidService.getRandom(),
+                            newPoker.id(),
+                            t.name(),
+                            t.isActive(),
+                            t.externalUuid()
+                        )
+                    )
                     .toList()
             );
 

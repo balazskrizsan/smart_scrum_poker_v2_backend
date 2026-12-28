@@ -4,6 +4,6 @@ import lombok.NonNull;
 
 import java.util.List;
 
-public record StartRequest(@NonNull String sprintTitle, @NonNull List<String> ticketNames)
+public record StartRequest(@NonNull String sprintTitle, @NonNull List<TicketInput> tickets)
 {
 }

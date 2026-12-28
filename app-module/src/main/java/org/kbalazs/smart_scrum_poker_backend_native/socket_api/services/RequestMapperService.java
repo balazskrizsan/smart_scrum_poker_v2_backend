@@ -34,7 +34,9 @@ public class RequestMapperService {
                 idsUserId,
                 null
             ),
-            request.ticketNames().stream().map(tn -> new Ticket(null, null, null, tn, false)).toList()
+            request.tickets().stream()
+                .map(t -> new Ticket(null, null, null, t.name(), false, t.uuid()))
+                .toList()
         );
     }
 

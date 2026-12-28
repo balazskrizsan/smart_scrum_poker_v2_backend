@@ -22,6 +22,7 @@ public class Insert1Ticket implements IInsert
             .set(Ticket.TICKET.POKER_ID, ticket.pokerId())
             .set(Ticket.TICKET.NAME, ticket.name())
             .set(Ticket.TICKET.ACTIVE, ticket.isActive())
+            .set(Ticket.TICKET.EXTERNAL_UUID, ticket.externalUuid())
             .execute();
     }
 }

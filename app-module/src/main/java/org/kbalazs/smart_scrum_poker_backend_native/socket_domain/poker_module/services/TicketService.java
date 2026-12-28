@@ -27,7 +27,16 @@ public class TicketService
     {
         ticketRepository.createAll(
             tickets.stream()
-                .map(t -> new Ticket(null, uuidService.getRandom(), t.pokerId(), t.name(), t.isActive()))
+                .map(
+                    t -> new Ticket(
+                        null,
+                        uuidService.getRandom(),
+                        t.pokerId(),
+                        t.name(),
+                        t.isActive(),
+                        t.externalUuid()
+                    )
+                )
                 .toList()
         );
     }
@@ -59,8 +68,9 @@ public class TicketService
         // TODO: check if requester is the owner
         Poker poker = pokerService.findByPublicId(addTicket.pokerIdSecure());
 
+        // manually added tickets never carry an external reference
         return ticketRepository.addOne(
-            new Ticket(null, uuidService.getRandom(), poker.id(), addTicket.ticketName(), false)
+            new Ticket(null, uuidService.getRandom(), poker.id(), addTicket.ticketName(), false, null)
         );
     }
 }

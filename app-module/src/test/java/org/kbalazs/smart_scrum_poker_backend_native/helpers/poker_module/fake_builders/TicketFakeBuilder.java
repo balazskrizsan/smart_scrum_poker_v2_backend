@@ -29,6 +29,7 @@ public class TicketFakeBuilder
     public static final UUID defaultIdSecure5 = UUID.fromString("10000000-0000-0000-0000-000000001005");
     public static final String defaultName1 = "ticket #1";
     public static final String defaultName2 = "ticket #2";
+    public static final UUID defaultExternalUuid1 = UUID.fromString("90000000-0000-0000-0000-000000001001");
 
     long id = defaultId1;
     long id2 = defaultId2;
@@ -55,6 +56,7 @@ public class TicketFakeBuilder
     boolean isActive3 = false;
     boolean isActive4 = false;
     boolean isActive5 = false;
+    UUID externalUuid = null;
 
     public List<Ticket> buildNoIdAsList()
     {
@@ -71,31 +73,31 @@ public class TicketFakeBuilder
 
     public Ticket build()
     {
-        return new Ticket(id, idSecret, pokerId, name, isActive);
+        return new Ticket(id, idSecret, pokerId, name, isActive, externalUuid);
     }
 
     public Ticket build2()
     {
-        return new Ticket(id2, idSecret2, pokerId2, name2, isActive2);
+        return new Ticket(id2, idSecret2, pokerId2, name2, isActive2, null);
     }
 
     public Ticket build3()
     {
-        return new Ticket(id3, idSecret3, pokerId3, name3, isActive3);
+        return new Ticket(id3, idSecret3, pokerId3, name3, isActive3, null);
     }
 
     public Ticket build4()
     {
-        return new Ticket(id4, idSecret4, pokerId4, name4, isActive4);
+        return new Ticket(id4, idSecret4, pokerId4, name4, isActive4, null);
     }
 
     public Ticket build5()
     {
-        return new Ticket(id5, idSecret5, pokerId5, name5, isActive5);
+        return new Ticket(id5, idSecret5, pokerId5, name5, isActive5, null);
     }
 
     public Ticket buildNoId()
     {
-        return new Ticket(null, null, null, name, isActive);
+        return new Ticket(null, null, null, name, isActive, externalUuid);
     }
 }

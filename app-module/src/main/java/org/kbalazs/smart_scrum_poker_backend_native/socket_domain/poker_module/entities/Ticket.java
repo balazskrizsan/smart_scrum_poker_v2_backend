@@ -2,6 +2,7 @@ package org.kbalazs.smart_scrum_poker_backend_native.socket_domain.poker_module.
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.NonNull;
+import org.springframework.lang.Nullable;
 
 import java.util.UUID;
 
@@ -16,7 +17,9 @@ public record Ticket(
     @Schema(description = "Ticket name")
     @NonNull String name,
     @Schema(description = "Whether the ticket is currently active")
-    boolean isActive
+    boolean isActive,
+    @Schema(description = "Opaque external ticket reference handed out by board_services (null for manually added tickets); never interpreted by the backend")
+    @Nullable UUID externalUuid
 )
 {
 }

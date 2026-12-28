@@ -30,7 +30,7 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
   JiraBacklogTicketNamesRequest.JSON_PROPERTY_CLOUD_ID,
   JiraBacklogTicketNamesRequest.JSON_PROPERTY_BOARD_ID
 })
-@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-23T00:05:43.584980900+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
+@javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", date = "2026-12-28T20:09:42.542961600+01:00[Europe/Budapest]", comments = "Generator version: 7.19.0")
 public class JiraBacklogTicketNamesRequest {
   public static final String JSON_PROPERTY_CLOUD_ID = "cloudId";
   @javax.annotation.Nullable

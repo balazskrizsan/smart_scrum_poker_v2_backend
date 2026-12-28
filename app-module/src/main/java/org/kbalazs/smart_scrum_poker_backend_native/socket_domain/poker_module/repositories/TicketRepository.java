@@ -19,8 +19,12 @@ public class TicketRepository extends AbstractRepository
     public void createAll(@NonNull List<Ticket> tickets)
     {
         getDSLContext()
-            .insertInto(TICKET, TICKET.PUBLIC_ID, TICKET.POKER_ID, TICKET.NAME)
-            .valuesOfRows(tickets.stream().map(r -> row(r.publicId(), r.pokerId(), r.name())).toList())
+            .insertInto(TICKET, TICKET.PUBLIC_ID, TICKET.POKER_ID, TICKET.NAME, TICKET.EXTERNAL_UUID)
+            .valuesOfRows(
+                tickets.stream()
+                    .map(r -> row(r.publicId(), r.pokerId(), r.name(), r.externalUuid()))
+                    .toList()
+            )
             .execute();
     }
 
